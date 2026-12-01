@@ -64,4 +64,11 @@ SAML_CONFIG = {
         'key_file': '/secrets/private-key/private.key',  # private part
         'cert_file': '/opt/idp/public.cert',  # public part
     }],
+    # Use this to define if the user can login
+    'required_access_attributes': [],
+
+    # Use this to assign the staff role based on attributes returned by SAML
+    'staff_attributes': [
+        ('eduPersonAffiliation', 'staff')
+    ]
 }
