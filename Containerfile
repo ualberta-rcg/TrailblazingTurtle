@@ -17,7 +17,10 @@ RUN cd /opt && wget http://www.w3.org/TR/xmlenc-core1/xenc-schema-11.xsd
 
 RUN apt update -y && apt install -y automake autoconf libtool libtool-bin gcc libltdl7 libltdl-dev libxml2 libxml2-dev libxslt1.1 libxslt1-dev openssl libssl3 libssl-dev libnspr4 libnspr4-dev libnss3 libnss3-dev libnss3-tools libgnutls30 libgcrypt20 libgcrypt20-dev help2man man2html gtk-doc-tools
 
-RUN cd /opt && git clone https://github.com/lsh123/xmlsec.git && cd xmlsec && ./autogen.sh && make && make install
+# Pin xmlsec: current git master needs NSS ML-DSA symbols (SEC_OID_ML_DSA_*)
+# that Ubuntu 24.04's NSS 3.98 does not provide. 1.3.13 is the latest release
+# that still builds against that NSS.
+RUN cd /opt && git clone --branch 1.3.13 --depth 1 https://github.com/lsh123/xmlsec.git && cd xmlsec && ./autogen.sh && make && make install
 
 
 COPY . .
